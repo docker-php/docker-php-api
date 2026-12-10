@@ -58,7 +58,7 @@ class SystemPingHead extends \Docker\API\Runtime\Client\BaseEndpoint implements 
 
                 return $decodedBody;
             } catch (\JsonException $jsonException) {
-                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+                throw new \Docker\API\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
         }
         if ((null === $contentType) === false && (500 === $status && false !== stripos(strtolower($contentType), 'application/json'))) {
