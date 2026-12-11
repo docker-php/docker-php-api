@@ -474,7 +474,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \Docker\API\Model\ConfigsCreatePostBody::class => ConfigsCreatePostBodyNormalizer::class,
 
-        \Jane\Component\JsonSchemaRuntime\Reference::class => \Docker\API\Runtime\Normalizer\ReferenceNormalizer::class,
+        \Docker\API\Runtime\Reference::class => \Docker\API\Runtime\Normalizer\ReferenceNormalizer::class,
     ];
     protected $normalizersCache = [];
 
