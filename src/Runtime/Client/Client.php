@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Docker\API\Runtime\Client;
 
-use Jane\Component\OpenApiRuntime\Client\Plugin\AuthenticationRegistry;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
@@ -72,7 +71,7 @@ abstract class Client
             foreach ($endpoint->getAuthenticationScopes() as $scope) {
                 $scopes[] = $scope;
             }
-            $request = $request->withHeader(AuthenticationRegistry::SCOPES_HEADER, $scopes);
+            $request = $request->withHeader('X-Jane-Authentication', $scopes);
         }
 
         return $this->httpClient->sendRequest($request);

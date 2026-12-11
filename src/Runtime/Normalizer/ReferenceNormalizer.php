@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Docker\API\Runtime\Normalizer;
 
-use Jane\Component\JsonSchemaRuntime\Reference;
+use Docker\API\Runtime\Reference;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
 class ReferenceNormalizer implements NormalizerInterface
