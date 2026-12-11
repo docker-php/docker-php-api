@@ -25,7 +25,7 @@ maintenance of the original `docker-php/docker-php-api` repository to give you a
 better upgrade path. Development will continue here, and we will archive
 `beluga-php/docker-php-api` once the migration is complete.
 
-Version `7.1.45.1` of this package targets Docker Engine API v1.45. It works with
+Version `7.1.45.4` of this package targets Docker Engine API v1.45. It works with
 the [Docker PHP client](https://github.com/docker-php/docker-php) 3.x and 4.x.
 Each Docker API version has its own release line:
 
@@ -101,7 +101,7 @@ in request URLs does not add fields or endpoints from another specification.
 
 ### From docker-php-api 4.x
 
-The new package requires PHP 8.1 or later, PSR-7 v2 and Jane 7 runtimes. Review
+The new package requires PHP 8.1 or later and PSR-7 v2. Review
 endpoint signatures and model types before upgrading from Jane 4-generated code.
 Change an explicit `docker-php/docker-php-api:4.1.*` requirement to the API v1.45
 range above.
@@ -126,21 +126,24 @@ client requirement at the same time, test the application and commit its updated
 ## Generation
 
 This API line is generated from [spec/v1.45.json](spec/v1.45.json), using the
-configuration in [.jane-openapi](.jane-openapi). The generator requires Jane
-7.14.4 or later within the Jane 7 release line. Generation uses Jane's upstream
-output without local patches.
+configuration in [.jane-openapi](.jane-openapi). The code was generated with Jane 7.
 
-Install the development dependencies, generate the code and apply the project's
-formatting:
+Since `7.1.45.4` the package does not depend on Jane's runtime packages.
+`jane-php/json-schema-runtime` and `jane-php/open-api-runtime` have security
+advisories that are fixed only in Jane 8, and Jane 8 generates models with
+public properties instead of getters and setters. This package now has its own
+copies of the three things it used from those runtimes:
 
-```bash
-composer install
-composer run-script generate
-composer run-script lint-fix
-```
+- `Docker\API\Runtime\Reference` replaces Jane's `Reference`. It keeps the
+  `$ref` text of a response and never loads it.
+- `Docker\API\Exception\MalformedJsonException` replaces Jane's exception of
+  the same name and implements `Docker\API\Exception\ApiException`.
+- The client sends the `X-Jane-Authentication` scopes header by name instead of
+  reading it from Jane's `AuthenticationRegistry`. No Docker endpoint declares
+  authentication scopes, so the header is never sent.
 
-Change the specification or generator configuration rather than editing
-generated files by hand. Review the generated diff before committing it.
+Jane 7's generator has advisories of its own, so this line is no longer
+regenerated. Fixes to it are made by hand and released as new revisions.
 
 ## Credits
 
